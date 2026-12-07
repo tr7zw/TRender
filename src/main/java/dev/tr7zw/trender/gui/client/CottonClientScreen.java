@@ -3,6 +3,7 @@ package dev.tr7zw.trender.gui.client;
 import com.mojang.blaze3d.vertex.*;
 import dev.tr7zw.transition.mc.*;
 import dev.tr7zw.trender.gui.*;
+import dev.tr7zw.trender.gui.client.abs.*;
 import dev.tr7zw.trender.gui.impl.*;
 import dev.tr7zw.trender.gui.impl.client.*;
 import dev.tr7zw.trender.gui.impl.mixin.client.*;
@@ -17,7 +18,7 @@ import org.lwjgl.opengl.GL11;
 import net.minecraft.client.gui.narration.*;
 //? }
 
-public class CottonClientScreen extends Screen implements CottonScreenImpl {
+public class CottonClientScreen extends AbstractScreen implements CottonScreenImpl {
     private static final VisualLogger LOGGER = new VisualLogger(CottonClientScreen.class);
     protected GuiDescription description;
     protected int left = 0;
@@ -160,38 +161,7 @@ public class CottonClientScreen extends Screen implements CottonScreenImpl {
     }
 
     @Override
-    //? if >= 26.4 {
-    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor context) {
-        super.extractRenderState(context);
-        RenderContext renderContext = new RenderContext(context);
-        int mouseX = context.mouseX();
-        int mouseY = context.mouseY();
-        float partialTicks = context.partialTicks();
-        //? } else  if >= 26.0 {
-        /*
-        public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor context, int mouseX, int mouseY,
-            float partialTicks) {
-        super.extractRenderState(context, mouseX, mouseY, partialTicks);
-        RenderContext renderContext = new RenderContext(context);
-        *///? } else if >= 1.20.0 {
-
-        /*public void render(net.minecraft.client.gui.GuiGraphicsExtractor context, int mouseX, int mouseY,
-            float partialTicks) {
-        super.render(context, mouseX, mouseY, partialTicks);
-        RenderContext renderContext = new RenderContext(context);
-        *///? } else {
-
-        /*public void render(PoseStack context, int mouseX, int mouseY, float partialTicks) {
-        super.render(context, mouseX, mouseY, partialTicks);
-        RenderContext renderContext = new RenderContext(this, context);
-        *///? }
-           //? if <= 1.19.4 {
-
-        /*super.renderBackground(renderContext.getPose());
-        *///? } else if <= 1.20.1 {
-
-        /*super.renderBackground(context);
-        *///? }
+    public void onRender(RenderContext renderContext, int mouseX, int mouseY, float partialTicks) {
         paint(renderContext, mouseX, mouseY, partialTicks);
 
         if (description != null) {
@@ -205,6 +175,7 @@ public class CottonClientScreen extends Screen implements CottonScreenImpl {
 
         VisualLogger.render(renderContext);
     }
+
 
     @Override
     public void tick() {
