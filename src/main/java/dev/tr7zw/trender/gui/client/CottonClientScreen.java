@@ -176,7 +176,6 @@ public class CottonClientScreen extends AbstractScreen implements CottonScreenIm
         VisualLogger.render(renderContext);
     }
 
-
     @Override
     public void tick() {
         super.tick();
